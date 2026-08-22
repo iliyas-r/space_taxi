@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0e17;
+    color: #fff;
+    height: 100vh;
+    overflow: hidden ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* главный экран */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(ellipse at center, #0f1a2e 0%, #060a12 100%);
+}
+
+/* звездный фон чистый css */
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+        radial-gradient(1px 1px at 160px 120px, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(2px 2px at 200px 50px, #eee, transparent),
+        radial-gradient(1px 1px at 300px 80px, #fff, transparent),
+        radial-gradient(1px 1px at 400px 30px, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(2px 2px at 500px 100px, #eee, transparent),
+        radial-gradient(1px 1px at 600px 60px, #fff, transparent),
+        radial-gradient(1px 1px at 700px 20px, rgba(255, 255, 255, 0.5), transparent);
+    background-size: 800px 200px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.content {
+    position: relative;
+    z-index: 10;
+    max-width: 700px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+
+}
+
+.neon {
+    color: #00f0ff;
+    text-shadow:
+        0 0 10px rgba(0, 240, 255, 0.8),
+        0 0 40px rgba(0, 240, 255, 0.5),
+        0 0 80px rgba(0, 240, 255, 0.3);
+}
+
+.subtitle {
+    font-size: 1.4rem;
+    color: #b0c4de;
+    margin-bottom: 30px;
+}
+
+.features {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+    color: #8aa0c0;
+}
+
+.features span {
+background: rgba(255, 255, 255, 0.0.5);
+padding: 8px 18px;
+border-radius: 20px;
+border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* кнопки */
+.btn-primary {
+    background: linear-gradient(135deg, #00f0ff, #0077ff);
+    border: none;
+    padding: 18px 50px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(0, 240, 255, 0.6);
+    background: linear-gradient(135deg, #33f5ff, #3399ff);
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+/* ===== МОДАЛЬНОЕ ОКНО ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-content {
+    background: linear-gradient(145deg, #151f33, #0b111f);
+    padding: 40px 45px;
+    border-radius: 24px;
+    width: 460px;
+    max-width: 92%;
+    border: 1px solid rgba(0, 240, 255, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 240, 255, 0.05);
+    position: relative;
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #00f0ff;
+    text-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 32px;
+    color: #7a8aaa;
+    cursor: pointer;
+    transition: all 0.3s;
+    line-height: 1;
+}
+
+.close:hover {
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+/* ===== ФОРМА ===== */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: #8aa0c0;
+    margin-bottom: 5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #00f0ff;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.form-group select option {
+    background: #151f33;
+}
+
+.form-group textarea {
+    height: 70px;
+    resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #4a5a7a;
+}
+
+/* Кнопка внутри формы */
+#submitBtn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px;
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.8rem;
+    }
+    .subtitle {
+        font-size: 1rem;
+    }
+    .features {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .modal-content {
+        padding: 25px;
+    }
+}

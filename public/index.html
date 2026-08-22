@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🚀SpaceTaxi - доставка на орбиту</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- главный экран -->
+    <section class="hero">
+      <div class="stars"></div>
+      <div class="content">
+        <h1><span class="neon"> Space </span> Taxi</h1>
+        <p class="subtitle">🚀Доставим вас на МКС, Луну или Марс за 15 минут</p>
+        <div class="features">
+          <span>👨‍🚀 Профессиональные пилоты</span>
+          <span>🛸 99% безопасность</span>
+          <span>⭐ Бесплатный кофе в невесомости</span>
+        </div>
+        <button class="btn-primary" id="orderBtn">Заказать полёт ✨</button>
+      </div>
+    </section>
+    <!-- модалка с формой -->
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <h2>🌍Куда летим?</h2>
+        <form id="orderForm">
+          <div class="form-group">
+            <label for="name">Ваше имя</label>
+            <input
+              type="text"
+              id="name"
+              placeholder="Например: Влад"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" placeholder="89524332886" required />
+          </div>
+          <div class="form-group">
+            <label for="distination">Пункт назначения</label>
+            <select id="distination">
+              <option value="iss">Международная станция</option>
+              <option value="moon">Луна (турестическая база)</option>
+              <option value="mars">Марс (экспрес рейс)</option>
+              <option value="hotel">Орбитальный отель</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="comment">Пожелания (не обязательно)</label>
+            <textarea id="comment" placeholder="Хочу окно у кресла"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" id="submitBtn">
+            Отправить заказ 🚀
+          </button>
+        </form>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
